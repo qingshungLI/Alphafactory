@@ -1,0 +1,30 @@
+# 交易限制 - 硬编码 (Layer 5)
+# AlphaFactory - 此文件中的限制不可被 AI/优化算法覆盖
+# 注: 这些是实盘/模拟盘执行层的限制, 与 Qlib 回测参数无关
+
+position_limits:
+  max_single_stock_pct: 0.10    # 单股最大仓位 10%
+  max_total_leverage: 1.0       # 总杠杆 <= 1.0 (不加杠杆)
+  max_sector_pct: 0.30          # 单行业最大占比 30%
+  min_stocks: 10                # 最少持股数
+
+risk_controls:
+  daily_loss_limit: -0.03       # 日亏损熔断 -3%
+  max_drawdown_limit: -0.15     # 最大回撤熔断 -15%
+  trailing_stop_pct: -0.08      # 移动止损 -8%
+
+kelly:
+  fraction: 0.5                 # Fractional Kelly = 1/2 Kelly (标准做法)
+  max_kelly_bet: 0.15           # 单次最大下注 15%
+  lookback_days: 120            # 胜率/赔率回看天数
+
+execution:
+  slippage_bps: 5               # 滑点 5bp
+  max_order_pct_of_volume: 0.10 # 单笔不超过日均成交量 10%
+  order_split_threshold: 500000 # 超过 50 万元拆单
+
+circuit_breaker:
+  enabled: true
+  consecutive_loss_days: 5      # 连续亏损 5 天暂停
+  resume_after_days: 1          # 暂停后等待 1 天
+  require_manual_approval: true # 恢复需人工审批

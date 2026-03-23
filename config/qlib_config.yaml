@@ -1,0 +1,73 @@
+# Qlib 全局配置
+# AlphaFactory - Layer 0 数据层 + Layer 4 回测
+
+# =============================================
+# Qlib 初始化
+# =============================================
+qlib_init:
+  provider_uri: /dev/shm/alphafactory/data/qlib_binary
+  region: cn                    # 中国 A 股 (自动设置 trade_unit=100, limit_threshold=0.095)
+  kernels: 1                    # 数据读取并发度
+
+# =============================================
+# 数据范围
+# =============================================
+data:
+  start_date: "2016-01-01"
+  end_date: "2025-12-31"
+  train_start: "2016-01-01"
+  train_end: "2022-12-31"
+  valid_start: "2023-01-01"
+  valid_end: "2023-12-31"
+  test_start: "2024-01-01"
+  test_end: "2025-12-31"
+
+# =============================================
+# 股票池
+# =============================================
+universe:
+  - csi300
+  - csi500
+
+# =============================================
+# 回测配置 (Qlib backtest 原生格式)
+# 这些参数直接传给 qlib.backtest.backtest()
+# =============================================
+backtest:
+  start_time: "2020-01-01"        # 回测起始 (含样本内训练期后的样本外)
+  end_time: "2025-12-31"          # 回测结束 — 6 年回测期
+  account: 100000000              # 初始资金 1 亿
+
+  # exchange_kwargs: 直接传给 Exchange 构造函数
+  # 文档: qlib.backtest.exchange.Exchange.__init__()
+  exchange_kwargs:
+    freq: day
+    # 涨跌停: 使用 $change 字段, |change| >= 0.095 视为涨跌停
+    # 用 0.095 而非 0.1, 容忍浮点误差 (Qlib 官方惯例)
+    limit_threshold: 0.095
+    # 成交价: 收盘价
+    deal_price: close
+    # 买入费率: 万五佣金 (0.05%)
+    open_cost: 0.0005
+    # 卖出费率: 万五佣金 + 千一印花税 = 0.15%
+    close_cost: 0.0015
+    # 最低手续费 (元)
+    min_cost: 5
+    # trade_unit: 100  # 不需要显式设置, region=cn 时 Qlib 自动为 100
+
+  # 策略配置
+  strategy:
+    class: TopkDropoutStrategy
+    module_path: qlib.contrib.strategy.signal_strategy
+    kwargs:
+      topk: 50                    # 持仓 Top K 只
+      n_drop: 5                   # 每期最多换 5 只
+      hold_thresh: 1              # T+1: 买入当天不可卖出 (count >= 1 才能卖)
+
+  # 执行器配置
+  executor:
+    class: SimulatorExecutor
+    module_path: qlib.backtest.executor
+    kwargs:
+      time_per_step: day
+      generate_portfolio_metrics: true

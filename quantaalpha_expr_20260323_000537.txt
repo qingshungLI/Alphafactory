@@ -1,0 +1,5 @@
+TS_ZSCORE($volume, 20) * ABS(2*($close - $low)/($high - $low + 1e-8) - 1)
+RANK(TS_ZSCORE($volume, 20)) * RANK(ABS(2*($close - $low)/($high - $low + 1e-8) - 1))
+TS_ZSCORE($volume, 20) * (2*($close - $low)/($high - $low + 1e-8) - 1)
+TS_ZSCORE($volume, 20) * (2 * ($close - $low) / ($high - $low + 1e-8) - 1)
+TS_ZSCORE($volume, 20) * ABS(2*($close - $low)/($high - $low + 1e-10) - 1)

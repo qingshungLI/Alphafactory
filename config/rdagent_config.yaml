@@ -1,0 +1,42 @@
+# RD-Agent 配置
+# AlphaFactory - 驱动所有挖掘通道的迭代引擎
+
+# LLM 设置
+llm:
+  chat_model: "deepseek-chat"           # 日常对话/代码生成
+  reasoning_model: "deepseek-reasoner"  # 深度推理 (假设生成)
+  api_base: "https://api.deepseek.com/v1"                          # 在 .env 中设置 OPENAI_BASE_URL
+  api_key: ""                                               # 在 .env 中设置 OPENAI_API_KEY；不要把密钥写进仓库
+  max_tokens: 8192
+  temperature: 0.7
+
+# RD-Agent 核心
+rdagent:
+  # 因子实验路径
+  factor_experiment_path: /dev/shm/alphafactory/factors
+  # 日志路径
+  log_path: /dev/shm/alphafactory/logs/rdagent
+  # 是否使用 Docker (RD-Agent 默认需要 Docker 运行回测)
+  use_docker: true
+  # 如果不用 Docker, 本地运行
+  use_local: false
+  # 最大迭代轮数
+  max_loop: 500
+  # 每轮生成的因子数
+  factors_per_round: 5
+
+# Qlib 集成
+qlib:
+  provider_uri: /dev/shm/alphafactory/data/qlib_binary
+  region: cn
+  # 回测配置
+  backtest:
+    benchmark: SH000300       # CSI300 基准
+    account: 200000         # 初始资金 20 万
+    start_time: "2024-01-01"
+    end_time: "2025-12-31"
+
+# MLflow 追踪
+mlflow:
+  tracking_uri: /dev/shm/alphafactory/logs/mlflow
+  experiment_name: "alphafactory"

@@ -1,0 +1,8 @@
+channels:
+  channel_c:
+    config:
+      population_size: 500
+      n_generations: 50
+      max_tree_depth: 8
+      crossover_prob: 0.7
+      mutation_prob: 0.2
